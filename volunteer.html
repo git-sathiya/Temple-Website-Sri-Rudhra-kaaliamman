@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Sign-Up | Sri Ruthra Kaliamman Temple</title>
+    <link rel="stylesheet" href="temple.css">
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <span class="topbar-blessing">Om Sakthi! Arul Tharum Sri Ruthra Kaliamman Thunai!</span>
+        <div class="topbar-links">
+            <a href="#">Announcements</a><span class="topbar-divider">|</span>
+            <a href="#">Support Us</a><span class="topbar-divider">|</span>
+            <a href="index.html#footer">Contact Us</a><span class="topbar-divider">|</span>
+            <span class="lang-toggle">EN | தமிழ்</span>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="main-nav">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-logo">🕉</div>
+            <div class="nav-brand-text">
+                <div class="brand-name">Sri Ruthra<br>Kaliamman Temple</div>
+                <div class="brand-est">Estd. Since 1913</div>
+            </div>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="#">ABOUT US</a></li>
+            <li><a href="index.html#services">SERVICES</a></li>
+            <li><a href="index.html#events">EVENTS</a></li>
+            <li><a href="index.html#support">DONATE</a></li>
+            <li><a href="index.html#gallery">GALLERY</a></li>
+            <li><a href="index.html#footer">CONTACT US</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:12px;">
+            <a href="#" class="nav-cta">BOOK POOJA</a>
+            <div class="nav-toggle" onclick="toggleNav()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div class="eyebrow">Community Programs · Volunteer</div>
+        <h1>Volunteer With Us</h1>
+        <p>Join our dedicated team of volunteers and help us serve the community. Every pair of hands makes a difference
+            in keeping our temple thriving.</p>
+    </header>
+
+    <div class="form-container">
+
+        <div class="note">
+            <strong>Thank you for your interest in volunteering!</strong> Please complete all required fields below. Our
+            Volunteer Coordinator will be in touch with you once your sign-up has been reviewed. For immediate
+            enquiries, contact us at <strong>+65 6298 0484</strong>.
+        </div>
+
+        <div class="success-msg" id="successMsg">
+            ✅ Thank you for signing up to volunteer with Sri Ruthra Kaliamman Temple! Our Volunteer Coordinator will
+            contact you soon with further details. We look forward to having you on our team!
+        </div>
+
+        <form id="volunteerForm">
+
+            <!-- Section I: Personal Details -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-num">I</div>
+                    <div>
+                        <h2>Personal Details</h2>
+                        <div class="sub">Your basic personal information</div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="fullName">Full Name <span class="req">*</span></label>
+                    <span class="hint">As in NRIC / FIN</span>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="dob">Date of Birth <span class="req">*</span></label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+                    <div class="field">
+                        <label>Gender <span class="req">*</span></label>
+                        <div class="radio-group" style="margin-top:8px;">
+                            <label><input type="radio" name="gender" value="Male" required> Male</label>
+                            <label><input type="radio" name="gender" value="Female"> Female</label>
+                            <label><input type="radio" name="gender" value="Prefer not to say"> Prefer not to
+                                say</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="nationality">Nationality <span class="req">*</span></label>
+                        <select id="nationality" name="nationality" required>
+                            <option value="">— Select —</option>
+                            <option>Singaporean</option>
+                            <option>Singapore PR</option>
+                            <option>Malaysian</option>
+                            <option>Indian National</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="nric">NRIC / FIN Number</label>
+                        <span class="hint">Optional — helps us identify returning volunteers</span>
+                        <input type="text" id="nric" name="nric">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section II: Contact Details -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-num">II</div>
+                    <div>
+                        <h2>Contact Details</h2>
+                        <div class="sub">How we can reach you</div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="phone">Contact Number <span class="req">*</span></label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+65 XXXX XXXX">
+                    </div>
+                    <div class="field">
+                        <label for="email">Email Address <span class="req">*</span></label>
+                        <span class="hint">All volunteer communications will be sent here</span>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="address">Home Address <span class="req">*</span></label>
+                    <textarea id="address" name="address" required style="min-height:60px;"
+                        placeholder="Block / Street, Unit Number, Singapore XXXXXX"></textarea>
+                </div>
+            </section>
+
+            <!-- Section III: Areas of Interest -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-num">III</div>
+                    <div>
+                        <h2>Areas of Interest</h2>
+                        <div class="sub">Select all areas where you'd like to volunteer</div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Volunteer Roles <span class="req">*</span> <span
+                            style="font-size:0.78rem;font-weight:400;color:var(--muted);">(Please select at least
+                            one)</span></label>
+                    <div class="checkbox-grid" style="margin-top:12px;">
+                        <label class="check-label">
+                            <input type="checkbox" name="roles" value="Kitchen & Food Preparation">
+                            🍲 Kitchen &amp; Food Preparation
+                        </label>
+                        <label class="check-label">
+                            <input type="checkbox" name="roles" value="Event Setup & Decoration">
+                            🎊 Event Setup &amp; Decoration
+                        </label>
+                        <label class="check-label">
+                            <input type="checkbox" name="roles" value="Ushering & Guest Management">
+                            🤝 Ushering &amp; Guest Management
+                        </label>
+                        <label class="check-label">
+                            <input type="checkbox" name="roles" value="IT, Media & Photography">
+                            📷 IT, Media &amp; Photography
+                        </label>
+                        <label class="check-label">
+                            <input type="checkbox" name="roles" value="Administrative Support">
+                            📋 Administrative Support
+                        </label>
+                        <label class="check-label">
+                            <input type="checkbox" name="roles" value="Temple Cleaning & Maintenance">
+                            🧹 Temple Cleaning &amp; Maintenance
+                        </label>
+                        <label class="check-label">
+                            <input type="checkbox" name="roles" value="Community Outreach">
+                            🌍 Community Outreach &amp; Programs
+                        </label>
+                        <label class="check-label">
+                            <input type="checkbox" name="roles" value="Scholarship & Bursary Program">
+                            🎓 Scholarship &amp; Bursary Program
+                        </label>
+                        <label class="check-label">
+                            <input type="checkbox" name="roles" value="First Aid / Safety">
+                            🩺 First Aid / Safety
+                        </label>
+                        <label class="check-label">
+                            <input type="checkbox" name="roles" value="Floral & Garland Making">
+                            🌸 Floral &amp; Garland Making
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field" style="margin-top:8px;">
+                    <label for="rolesOther">Other area not listed above</label>
+                    <input type="text" id="rolesOther" name="rolesOther" placeholder="Please specify...">
+                </div>
+            </section>
+
+            <!-- Section IV: Availability -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-num">IV</div>
+                    <div>
+                        <h2>Availability</h2>
+                        <div class="sub">Let us know when you are generally available</div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Available Days <span class="req">*</span> <span
+                            style="font-size:0.78rem;font-weight:400;color:var(--muted);">(Select all that
+                            apply)</span></label>
+                    <div class="days-grid" style="margin-top:10px;">
+                        <label
+                            style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;cursor:pointer;">
+                            <input type="checkbox" name="days" value="Monday"> Mon
+                        </label>
+                        <label
+                            style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;cursor:pointer;">
+                            <input type="checkbox" name="days" value="Tuesday"> Tue
+                        </label>
+                        <label
+                            style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;cursor:pointer;">
+                            <input type="checkbox" name="days" value="Wednesday"> Wed
+                        </label>
+                        <label
+                            style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;cursor:pointer;">
+                            <input type="checkbox" name="days" value="Thursday"> Thu
+                        </label>
+                        <label
+                            style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;cursor:pointer;">
+                            <input type="checkbox" name="days" value="Friday"> Fri
+                        </label>
+                        <label
+                            style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;cursor:pointer;">
+                            <input type="checkbox" name="days" value="Saturday"> Sat
+                        </label>
+                        <label
+                            style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:0.8rem;font-weight:700;cursor:pointer;">
+                            <input type="checkbox" name="days" value="Sunday"> Sun
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Available Time Slots <span class="req">*</span></label>
+                    <div class="checkbox-grid" style="margin-top:8px;grid-template-columns:1fr 1fr 1fr;">
+                        <label class="check-label"><input type="checkbox" name="timeSlots" value="Morning (6am–12pm)">
+                            🌅 Morning (6am–12pm)</label>
+                        <label class="check-label"><input type="checkbox" name="timeSlots" value="Afternoon (12pm–6pm)">
+                            ☀️ Afternoon (12pm–6pm)</label>
+                        <label class="check-label"><input type="checkbox" name="timeSlots" value="Evening (6pm–10pm)">
+                            🌙 Evening (6pm–10pm)</label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Volunteer Commitment <span class="req">*</span></label>
+                    <div class="radio-group" style="flex-direction:column;gap:10px;margin-top:8px;">
+                        <label class="check-label"><input type="radio" name="commitment"
+                                value="Regular (weekly/fortnightly)" required> Regular volunteer — available on a weekly
+                            or fortnightly basis</label>
+                        <label class="check-label"><input type="radio" name="commitment" value="Festival/Event only">
+                            Festival &amp; special events only (e.g. Navarathiri, Deepavali, Thaipusam)</label>
+                        <label class="check-label"><input type="radio" name="commitment"
+                                value="Flexible — as and when needed"> Flexible — as and when needed</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section V: Skills & Experience -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-num">V</div>
+                    <div>
+                        <h2>Skills &amp; Experience</h2>
+                        <div class="sub">Tell us about your background</div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Do you have previous volunteering experience? <span class="req">*</span></label>
+                    <div class="radio-group" style="margin-top:8px;">
+                        <label><input type="radio" name="hasExperience" value="Yes" required
+                                onchange="toggleExperience()"> Yes</label>
+                        <label><input type="radio" name="hasExperience" value="No" onchange="toggleExperience()">
+                            No</label>
+                    </div>
+                </div>
+
+                <div id="experienceField" style="display:none;">
+                    <div class="field">
+                        <label for="experienceDetails">Please briefly describe your previous volunteering
+                            experience</label>
+                        <textarea id="experienceDetails" name="experienceDetails"
+                            placeholder="Organisation, role, duration, nature of work..."></textarea>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="skills">Relevant Skills or Qualifications</label>
+                    <span class="hint">e.g. cooking, carpentry, photography, graphic design, accounting, medical,
+                        teaching, etc.</span>
+                    <textarea id="skills" name="skills" style="min-height:70px;"
+                        placeholder="List any skills that may be useful for temple activities..."></textarea>
+                </div>
+
+                <div class="field">
+                    <label>Languages Spoken <span class="req">*</span></label>
+                    <div class="checkbox-grid" style="grid-template-columns:repeat(3,1fr);margin-top:8px;">
+                        <label class="check-label"><input type="checkbox" name="languages" value="English">
+                            English</label>
+                        <label class="check-label"><input type="checkbox" name="languages" value="Tamil"> Tamil</label>
+                        <label class="check-label"><input type="checkbox" name="languages" value="Malay"> Malay</label>
+                        <label class="check-label"><input type="checkbox" name="languages" value="Mandarin">
+                            Mandarin</label>
+                        <label class="check-label"><input type="checkbox" name="languages" value="Hindi"> Hindi</label>
+                        <label class="check-label"><input type="checkbox" name="languages" value="Telugu">
+                            Telugu</label>
+                    </div>
+                    <input type="text" name="languagesOther" placeholder="Other languages..." style="margin-top:8px;">
+                </div>
+
+                <div class="field">
+                    <label>Are you currently a member of SRKT? <span class="req">*</span></label>
+                    <div class="radio-group" style="margin-top:8px;">
+                        <label><input type="radio" name="isMember" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="isMember" value="No"> No</label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="hearAbout">How did you hear about volunteering at SRKT?</label>
+                    <select id="hearAbout" name="hearAbout">
+                        <option value="">— Select —</option>
+                        <option>Temple Notice Board</option>
+                        <option>Temple Website</option>
+                        <option>Social Media</option>
+                        <option>Friend / Family Referral</option>
+                        <option>Temple Event / Visit</option>
+                        <option>WhatsApp Group</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Section VI: Emergency Contact -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-num">VI</div>
+                    <div>
+                        <h2>Emergency Contact</h2>
+                        <div class="sub">Person to contact in case of emergency during volunteer activities</div>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="emergencyName">Full Name <span class="req">*</span></label>
+                        <input type="text" id="emergencyName" name="emergencyName" required>
+                    </div>
+                    <div class="field">
+                        <label for="emergencyRelation">Relationship to You <span class="req">*</span></label>
+                        <input type="text" id="emergencyRelation" name="emergencyRelation" required
+                            placeholder="e.g. Spouse, Parent, Sibling">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="emergencyPhone">Contact Number <span class="req">*</span></label>
+                    <input type="tel" id="emergencyPhone" name="emergencyPhone" required placeholder="+65 XXXX XXXX">
+                </div>
+            </section>
+
+            <!-- Section VII: PDPA + Declaration -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-num">VII</div>
+                    <div>
+                        <h2>PDPA Consent &amp; Declaration</h2>
+                        <div class="sub">Personal Data Protection Act 2012</div>
+                    </div>
+                </div>
+
+                <div class="pdpa-box">
+                    By submitting this form, I consent to Sri Ruthra Kaliamman Temple:
+                    <ol>
+                        <li>Collecting, using and disclosing my personal data as provided in this form for the purposes
+                            of volunteer coordination and management.</li>
+                        <li>Contacting me via phone or email regarding volunteer opportunities, schedules, and temple
+                            events.</li>
+                        <li>Retaining my information in the temple's volunteer database for future volunteer
+                            opportunities.</li>
+                    </ol>
+                </div>
+
+                <div class="checkbox-field">
+                    <input type="checkbox" id="pdpaConsent" name="pdpaConsent" required>
+                    <label for="pdpaConsent">I have read and agree to the PDPA consent terms above. <span
+                            class="req">*</span></label>
+                </div>
+
+                <hr class="div">
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="declarantName">Your Full Name <span class="req">*</span></label>
+                        <span class="hint">Typing your name acts as your digital signature</span>
+                        <input type="text" id="declarantName" name="declarantName" required>
+                    </div>
+                    <div class="field">
+                        <label for="declarationDate">Date <span class="req">*</span></label>
+                        <input type="date" id="declarationDate" name="declarationDate" required
+                            style="max-width:220px;">
+                    </div>
+                </div>
+
+                <div class="checkbox-field">
+                    <input type="checkbox" id="declarationConfirm" name="declarationConfirm" required>
+                    <label for="declarationConfirm">I confirm that the information provided is true and accurate. <span
+                            class="req">*</span></label>
+                </div>
+            </section>
+
+            <section class="card submit-card">
+                <button type="submit" class="submit-btn">Submit Volunteer Sign-Up</button>
+                <p class="sub-note">Our Volunteer Coordinator will review your sign-up and be in touch within 5 working
+                    days.</p>
+            </section>
+
+        </form>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="footer">
+        <div class="footer-grid">
+            <div class="footer-brand-col">
+                <div class="footer-logo">
+                    <div class="footer-logo-circle">🕉</div>
+                    <div class="footer-brand-name">Sri Ruthra<br>Kaliamman Temple</div>
+                </div>
+                <p>10 Serangoon North Avenue 4,<br>Singapore 555377</p>
+                <div class="contact-line"><span class="ico">📞</span><span>+65 6298 0484</span></div>
+                <div class="contact-line"><span class="ico">✉</span><a
+                        href="mailto:info@ruthrakali.org">info@ruthrakali.org</a></div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#events">Events</a></li>
+                    <li><a href="index.html#gallery">Gallery</a></li>
+                    <li><a href="index.html#footer">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Community</h4>
+                <ul>
+                    <li><a href="volunteer.html">Volunteer With Us</a></li>
+                    <li><a href="bursary-application.html">Scholarships &amp; Bursaries</a></li>
+                    <li><a href="hall-booking.html">Hall Booking</a></li>
+                    <li><a href="navarathiri-booking.html">Navarathiri Event</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" class="social-btn">f</a>
+                    <a href="#" class="social-btn">📷</a>
+                    <a href="#" class="social-btn">▶</a>
+                    <a href="#" class="social-btn">💬</a>
+                </div>
+                <p class="newsletter-label">Subscribe for events and announcements.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="button">→</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 Sri Ruthra Kaliamman Temple. All Rights Reserved.</span>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleNav() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+        function toggleExperience() {
+            const yes = document.querySelector('input[name="hasExperience"][value="Yes"]');
+            document.getElementById('experienceField').style.display = yes.checked ? 'block' : 'none';
+        }
+        document.getElementById('volunteerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const msg = document.getElementById('successMsg');
+            msg.classList.add('show');
+            msg.scrollIntoView({ behavior: 'smooth' });
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>

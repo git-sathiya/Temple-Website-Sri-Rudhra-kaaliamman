@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Ruthra Kaliamman Temple</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lato:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --maroon: #7a1228;
+            --maroon-dark: #5a0d1e;
+            --gold: #c9a227;
+            --gold-light: #f5e6bf;
+            --cream: #fdf8ef;
+            --text: #2e1a12;
+            --muted: #8a7666;
+            --border: #e8d9c0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.65;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        img,
+        .img-placeholder {
+            display: block;
+            width: 100%;
+        }
+
+        /* ============ Placeholder images ============ */
+        .img-placeholder {
+            background: linear-gradient(135deg, var(--maroon) 0%, #9c2e44 50%, var(--gold) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .img-placeholder i {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            opacity: .85;
+        }
+
+        .img-placeholder span {
+            font-size: .78rem;
+            opacity: .85;
+            letter-spacing: .05em;
+            padding: 0 10px;
+        }
+
+        .img-placeholder::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .12), transparent 60%);
+        }
+
+        /* ============ Utility bar ============ */
+        .utility-bar {
+            background: var(--maroon-dark);
+            color: var(--gold-light);
+            font-size: .78rem;
+            padding: 8px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .utility-bar .left i {
+            margin-right: 6px;
+            color: var(--gold);
+        }
+
+        .utility-bar .right {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .utility-bar a {
+            text-decoration: none;
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+
+        .utility-bar a:hover {
+            color: #fff;
+        }
+
+        .utility-bar .lang {
+            border-left: 1px solid rgba(255, 255, 255, .25);
+            padding-left: 14px;
+        }
+
+        /* ============ Header ============ */
+        .main-header {
+            background: #fff;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--gold-light);
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--maroon);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .logo-text strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            color: var(--maroon);
+            font-size: 1.05rem;
+            line-height: 1.25;
+            letter-spacing: .02em;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: .72rem;
+            color: var(--muted);
+            letter-spacing: .08em;
+            margin-top: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-size: .85rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            color: var(--text);
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+            transition: color .15s, border-color .15s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--maroon);
+            border-bottom-color: var(--gold);
+        }
+
+        .btn-book {
+            background: var(--maroon);
+            color: #fff !important;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: .82rem;
+            letter-spacing: .04em;
+            padding: 12px 24px;
+            border-radius: 6px;
+            white-space: nowrap;
+            transition: background .15s;
+        }
+
+        .btn-book:hover {
+            background: var(--maroon-dark);
+        }
+
+        /* ============ Hero ============ */
+        .hero {
+            position: relative;
+            background:
+                radial-gradient(circle at 80% 30%, rgba(201, 162, 39, .25), transparent 55%),
+                linear-gradient(120deg, var(--maroon-dark) 0%, var(--maroon) 55%, #9c2e44 100%);
+            color: #fff;
+            padding: 90px 24px 110px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 420px;
+            height: 420px;
+            border: 1px solid rgba(245, 230, 191, .18);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 360px;
+            height: 360px;
+            border: 1px solid rgba(245, 230, 191, .12);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-eyebrow {
+            font-size: 1.05rem;
+            color: var(--gold-light);
+            margin-bottom: 6px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+
+        .hero-content p.tagline {
+            font-size: 1.05rem;
+            color: #f0e3d0;
+            margin-bottom: 32px;
+            max-width: 440px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: .88rem;
+            letter-spacing: .04em;
+            padding: 14px 28px;
+            border-radius: 6px;
+            transition: transform .15s, box-shadow .15s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, .18);
+        }
+
+        .btn-maroon {
+            background: #fff;
+            color: var(--maroon);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--maroon-dark);
+        }
+
+        .hero-dots {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 2;
+        }
+
+        .hero-dots span {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .35);
+        }
+
+        .hero-dots span.active {
+            background: var(--gold);
+        }
+
+        /* ============ Quick links ============ */
+        .quick-links {
+            max-width: 1180px;
+            margin: -60px auto 0;
+            padding: 0 24px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .quick-links-inner {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(122, 18, 40, .08);
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .quick-link {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .quick-link .qicon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: var(--gold-light);
+            color: var(--maroon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .quick-link h4 {
+            font-size: .98rem;
+            margin-bottom: 2px;
+        }
+
+        .quick-link p {
+            font-size: .8rem;
+            color: var(--muted);
+        }
+
+        @media (max-width:980px) {
+            .quick-links-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width:560px) {
+            .quick-links-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============ Section shells ============ */
+        .section {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 90px 24px 40px;
+        }
+
+        .section.tight {
+            padding-top: 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 46px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            color: var(--maroon);
+            font-size: 2rem;
+            display: inline-block;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .section-title .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 6px;
+        }
+
+        .section-title .divider .line {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title .divider i {
+            color: var(--gold);
+            font-size: .8rem;
+        }
+
+        /* ============ About ============ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-grid .img-placeholder {
+            aspect-ratio: 4/3;
+        }
+
+        .about-text h2 {
+            color: var(--maroon);
+            font-size: 1.7rem;
+            margin-bottom: 16px;
+        }
+
+        .about-text p {
+            color: #5b463c;
+            margin-bottom: 24px;
+        }
+
+        .link-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--maroon);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: .85rem;
+            letter-spacing: .04em;
+            padding: 13px 26px;
+            border-radius: 6px;
+            transition: background .15s;
+        }
+
+        .link-arrow:hover {
+            background: var(--maroon-dark);
+        }
+
+        .link-arrow.ghost {
+            background: transparent;
+            color: var(--maroon);
+            border: 1.5px solid var(--maroon);
+        }
+
+        .link-arrow.ghost:hover {
+            background: var(--maroon);
+            color: #fff;
+        }
+
+        @media (max-width:880px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============ Services ============ */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px 24px;
+            text-align: left;
+            transition: transform .15s, box-shadow .15s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(122, 18, 40, .08);
+        }
+
+        .service-card .sicon {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--gold-light);
+            color: var(--maroon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 1.05rem;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            font-size: .85rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .service-card a {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--maroon);
+            text-decoration: none;
+            letter-spacing: .03em;
+        }
+
+        .service-card a i {
+            margin-left: 5px;
+            transition: transform .15s;
+        }
+
+        .service-card a:hover i {
+            transform: translateX(3px);
+        }
+
+        @media (max-width:980px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width:560px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============ Events + Support ============ */
+        .events-support {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .events-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .events-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .events-card-head h2 {
+            color: var(--maroon);
+            font-size: 1.4rem;
+        }
+
+        .events-card-head a {
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--maroon);
+            text-decoration: none;
+        }
+
+        .event-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .event-item .img-placeholder {
+            aspect-ratio: 4/3;
+            margin-bottom: 12px;
+        }
+
+        .event-item .img-placeholder i {
+            font-size: 1.4rem;
+        }
+
+        .event-item h4 {
+            font-size: .95rem;
+            margin-bottom: 4px;
+        }
+
+        .event-item .event-date {
+            font-size: .78rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .event-item .event-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .event-item a.btn-outline,
+        .event-item a.btn-fill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .03em;
+            padding: 9px 12px;
+            border-radius: 6px;
+            border: 1.5px solid var(--maroon);
+            color: var(--maroon);
+        }
+
+        .event-item a.btn-fill {
+            background: var(--maroon);
+            color: #fff;
+            border-color: var(--maroon);
+        }
+
+        .event-item a.btn-outline:hover {
+            background: var(--gold-light);
+        }
+
+        .event-item a.btn-fill:hover {
+            background: var(--maroon-dark);
+        }
+
+        .support-card {
+            background: linear-gradient(160deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid var(--gold);
+        }
+
+        .support-card h2 {
+            color: var(--gold-light);
+            font-size: 1.35rem;
+            margin-bottom: 14px;
+        }
+
+        .support-card p {
+            color: #f0e3d0;
+            font-size: .92rem;
+            margin-bottom: 22px;
+        }
+
+        .support-note {
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(245, 230, 191, .35);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: left;
+        }
+
+        .support-note i {
+            color: var(--gold);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            display: block;
+            text-align: center;
+        }
+
+        .support-note p {
+            font-size: .88rem;
+            margin-bottom: 0;
+            color: #fdf8ef;
+        }
+
+        .support-contact {
+            margin-top: 18px;
+            font-size: .85rem;
+            color: #f0e3d0;
+        }
+
+        .support-contact div {
+            margin-bottom: 6px;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .support-contact i {
+            color: var(--gold);
+            margin-top: 3px;
+        }
+
+        @media (max-width:980px) {
+            .events-support {
+                grid-template-columns: 1fr;
+            }
+
+            .event-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width:680px) {
+            .event-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============ Community programs ============ */
+        .community-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .community-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+        }
+
+        .community-card .img-placeholder {
+            height: 100%;
+            min-height: 160px;
+            border-radius: 0;
+        }
+
+        .community-card .ctext {
+            padding: 26px 24px;
+        }
+
+        .community-card h3 {
+            color: var(--maroon);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .community-card p {
+            font-size: .88rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        @media (max-width:880px) {
+            .community-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width:560px) {
+            .community-card {
+                grid-template-columns: 1fr;
+            }
+
+            .community-card .img-placeholder {
+                aspect-ratio: 16/9;
+                min-height: auto;
+            }
+        }
+
+        /* ============ Gallery ============ */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 14px;
+        }
+
+        .gallery-grid .img-placeholder {
+            aspect-ratio: 1/1;
+            border-radius: 8px;
+        }
+
+        .gallery-grid .img-placeholder i {
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+
+        .gallery-grid .img-placeholder span {
+            font-size: .65rem;
+        }
+
+        @media (max-width:980px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width:560px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ============ Footer ============ */
+        footer {
+            background: var(--maroon-dark);
+            color: #f0e3d0;
+            padding: 60px 24px 0;
+        }
+
+        .footer-grid {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: 36px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(245, 230, 191, .15);
+        }
+
+        .footer-grid h4 {
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+        }
+
+        .footer-grid p {
+            font-size: .85rem;
+            color: #e8d4be;
+            margin-bottom: 8px;
+        }
+
+        .footer-grid p i {
+            color: var(--gold);
+            margin-right: 8px;
+            width: 16px;
+        }
+
+        .footer-grid ul {
+            list-style: none;
+        }
+
+        .footer-grid ul li {
+            margin-bottom: 9px;
+        }
+
+        .footer-grid ul li a {
+            text-decoration: none;
+            color: #e8d4be;
+            font-size: .85rem;
+            transition: color .15s;
+        }
+
+        .footer-grid ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-brand {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+
+        .footer-brand .logo-circle {
+            background: rgba(255, 255, 255, .08);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .footer-brand strong {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: 1rem;
+            line-height: 1.3;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .social-row a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: .95rem;
+            transition: background .15s, color .15s;
+        }
+
+        .social-row a:hover {
+            background: var(--gold);
+            color: var(--maroon-dark);
+        }
+
+        .newsletter {
+            display: flex;
+            gap: 0;
+            margin-top: 10px;
+        }
+
+        .newsletter input {
+            flex: 1;
+            padding: 11px 14px;
+            border: 1px solid rgba(245, 230, 191, .3);
+            border-radius: 6px 0 0 6px;
+            background: rgba(255, 255, 255, .06);
+            color: #fff;
+            font-size: .85rem;
+        }
+
+        .newsletter input::placeholder {
+            color: #cdb6a4;
+        }
+
+        .newsletter button {
+            background: var(--gold);
+            border: none;
+            color: var(--maroon-dark);
+            padding: 0 18px;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+            font-size: .95rem;
+        }
+
+        .footer-bottom {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            font-size: .78rem;
+            color: #cdb6a4;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-bottom a {
+            color: #cdb6a4;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--gold);
+        }
+
+        @media (max-width:980px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width:600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Utility bar -->
+    <div class="utility-bar">
+        <div class="left"><i class="fas fa-om"></i>Om Sakthi! Arul Tharum Sri Ruthra Kaliamman Thunai!</div>
+        <div class="right">
+            <a href="#announcements"><i class="fas fa-bullhorn"></i> Announcements</a>
+            <a href="#support"><i class="fas fa-hand-holding-heart"></i> Support Us</a>
+            <a href="#contact"><i class="fas fa-envelope"></i> Contact Us</a>
+            <span class="lang">EN | தமிழ்</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="logo-area">
+            <div class="logo-circle"><i class="fas fa-om"></i></div>
+            <div class="logo-text">
+                <strong>SRI RUTHRA<br>KALIAMMAN TEMPLE</strong>
+                <span>Estd. Since 1913</span>
+            </div>
+        </div>
+        <nav>
+            <a href="#home" class="active">HOME</a>
+            <a href="#about">ABOUT US</a>
+            <a href="#services">SERVICES</a>
+            <a href="#events">EVENTS</a>
+            <a href="#support">DONATE</a>
+            <a href="#gallery">GALLERY</a>
+            <a href="#contact">CONTACT US</a>
+        </nav>
+        <a href="#services" class="btn-book">BOOK POOJA</a>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-eyebrow">Divine Blessings of</div>
+            <h1>Sri Ruthra Kaliamman</h1>
+            <p class="tagline">A Sacred Abode of Faith, Devotion &amp; Community</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-maroon"><i class="fas fa-calendar-check"></i> Book Pooja</a>
+                <a href="#support" class="btn btn-gold"><i class="fas fa-hand-holding-heart"></i> Donate Now</a>
+            </div>
+        </div>
+        <div class="hero-dots">
+            <span class="active"></span><span></span><span></span><span></span>
+        </div>
+    </section>
+
+    <!-- Quick links -->
+    <div class="quick-links">
+        <div class="quick-links-inner">
+            <a class="quick-link" href="#services">
+                <div class="qicon"><i class="fas fa-calendar-check"></i></div>
+                <div>
+                    <h4>Book Pooja / Archana</h4>
+                    <p>Book your pooja online with ease</p>
+                </div>
+            </a>
+            <a class="quick-link" href="#support">
+                <div class="qicon"><i class="fas fa-hand-holding-heart"></i></div>
+                <div>
+                    <h4>Donate</h4>
+                    <p>Support the temple and community</p>
+                </div>
+            </a>
+            <a class="quick-link" href="#events">
+                <div class="qicon"><i class="fas fa-calendar-alt"></i></div>
+                <div>
+                    <h4>Upcoming Events</h4>
+                    <p>Explore festivals &amp; special events</p>
+                </div>
+            </a>
+            <a class="quick-link" href="#contact">
+                <div class="qicon"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                    <h4>Contact Us</h4>
+                    <p>Get in touch with the temple</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- About -->
+    <section class="section" id="about">
+        <div class="about-grid">
+            <div class="img-placeholder">
+                <i class="fas fa-image"></i>
+                <span>Temple Building Photo</span>
+            </div>
+            <div class="about-text">
+                <h2>About Sri Ruthra Kaliamman Temple</h2>
+                <p>
+                    Established in 1913, Sri Ruthra Kaliamman Temple is one of the oldest Hindu
+                    temples in Singapore. The temple is dedicated to Goddess Kaliamman, the
+                    embodiment of divine power and compassion, who protects and blesses all
+                    devotees.
+                </p>
+                <a href="#" class="link-arrow">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section tight" id="services">
+        <div class="section-title">
+            <div class="divider"><span class="line"></span><i class="fas fa-om"></i><span class="line"></span></div>
+            <h2>Our Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="sicon"><i class="fas fa-pray"></i></div>
+                <h3>Archana / Pooja</h3>
+                <p>Book various poojas and archanas online.</p>
+                <a href="#contact">Book Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="sicon"><i class="fas fa-archway"></i></div>
+                <h3>Hall Booking</h3>
+                <p>Book our wedding hall and event spaces.</p>
+                <a href="hall-booking.html">Book Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="sicon"><i class="fas fa-spa"></i></div>
+                <h3>Special Rituals</h3>
+                <p>Special abhishekam and sponsorships.</p>
+                <a href="#contact">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="sicon"><i class="fas fa-music"></i></div>
+                <h3>Navarathiri Performances</h3>
+                <p>Apply to present classical dance / music during the 9-day festival.</p>
+                <a href="navarathiri-booking.html">Apply Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events + Support -->
+    <section class="section tight" id="events">
+        <div class="events-support">
+            <div class="events-card">
+                <div class="events-card-head">
+                    <h2>Upcoming Events &amp; Festivals</h2>
+                    <a href="#">View All Events <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="event-list">
+                    <div class="event-item">
+                        <div class="img-placeholder"><i class="fas fa-image"></i><span>Festival Photo</span></div>
+                        <h4>Panguni Uthiram Festival</h4>
+                        <div class="event-date"><i class="fas fa-calendar-alt"></i> 25 May 2026</div>
+                        <div class="event-actions">
+                            <a href="#" class="btn-outline">View Details</a>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="img-placeholder"><i class="fas fa-image"></i><span>Festival Photo</span></div>
+                        <h4>Aadi Amman Festival</h4>
+                        <div class="event-date"><i class="fas fa-calendar-alt"></i> 15 Jul 2026</div>
+                        <div class="event-actions">
+                            <a href="#" class="btn-outline">View Details</a>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="img-placeholder"><i class="fas fa-image"></i><span>Festival Photo</span></div>
+                        <h4>Navarathiri Celebrations</h4>
+                        <div class="event-date"><i class="fas fa-calendar-alt"></i> 03 Oct 2026</div>
+                        <div class="event-actions">
+                            <a href="#" class="btn-outline">View Details</a>
+                            <a href="navarathiri-booking.html" class="btn-fill">Apply to Perform</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="support-card" id="support">
+                <h2>Support the Temple &amp; Community</h2>
+                <p>Your contribution helps us in temple upkeep, festivals and community services.</p>
+                <div class="support-note">
+                    <i class="fas fa-info-circle"></i>
+                    <p>
+                        For any payment-related matters — donations, contributions, or
+                        queries about ongoing support — please reach out to the Temple
+                        Admin Office / Counter. Our staff will be glad to assist you in
+                        person or over the phone.
+                    </p>
+                </div>
+                <div class="support-contact">
+                    <div><i class="fas fa-phone"></i> +65 6273 7470</div>
+                    <div><i class="fas fa-map-marker-alt"></i> 100 Depot Road, Singapore 109670</div>
+                    <div><i class="fas fa-envelope"></i> srkt@srkt.sg</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Programs -->
+    <section class="section tight">
+        <div class="section-title">
+            <div class="divider"><span class="line"></span><i class="fas fa-om"></i><span class="line"></span></div>
+            <h2>Community Programs</h2>
+        </div>
+        <div class="community-grid">
+            <div class="community-card">
+                <div class="img-placeholder"><i class="fas fa-graduation-cap"></i><span>Scholarships Photo</span></div>
+                <div class="ctext">
+                    <h3>Scholarships &amp; Bursaries</h3>
+                    <p>Supporting students in their education journey for a brighter future.</p>
+                    <a href="bursary-application.html" class="link-arrow ghost">Apply Now <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="community-card">
+                <div class="img-placeholder"><i class="fas fa-hands-helping"></i><span>Volunteers Photo</span></div>
+                <div class="ctext">
+                    <h3>Volunteer With Us</h3>
+                    <p>Join our volunteers and be a part of our community services.</p>
+                    <a href="volunteer.html" class="link-arrow ghost">Join Now <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section tight" id="gallery">
+        <div class="section-title">
+            <div class="divider"><span class="line"></span><i class="fas fa-om"></i><span class="line"></span></div>
+            <h2>Gallery</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="img-placeholder"><i class="fas fa-image"></i><span>Photo</span></div>
+            <div class="img-placeholder"><i class="fas fa-image"></i><span>Photo</span></div>
+            <div class="img-placeholder"><i class="fas fa-image"></i><span>Photo</span></div>
+            <div class="img-placeholder"><i class="fas fa-image"></i><span>Photo</span></div>
+            <div class="img-placeholder"><i class="fas fa-image"></i><span>Photo</span></div>
+            <div class="img-placeholder"><i class="fas fa-image"></i><span>Photo</span></div>
+        </div>
+        <div style="text-align:center; margin-top:24px;">
+            <a href="#" class="link-arrow ghost">View Full Gallery <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">
+                    <div class="logo-circle"><i class="fas fa-om"></i></div>
+                    <strong>SRI RUTHRA<br>KALIAMMAN TEMPLE</strong>
+                </div>
+                <p><i class="fas fa-map-marker-alt"></i>100 Depot Road, Singapore 109670</p>
+                <p><i class="fas fa-phone"></i>+65 6273 7470</p>
+                <p><i class="fas fa-envelope"></i>srkt@srkt.sg</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#contact">Archana / Pooja Booking</a></li>
+                    <li><a href="hall-booking.html">Hall Booking</a></li>
+                    <li><a href="navarathiri-booking.html">Navarathiri Festival Booking</a></li>
+                    <li><a href="bursary-application.html">Scholarships &amp; Bursaries</a></li>
+                    <li><a href="volunteer.html">Volunteer With Us</a></li>
+                    <li><a href="#support">Donations</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <div class="social-row">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <h4>Newsletter</h4>
+                <p>Subscribe to get updates on events and announcements.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Enter your email">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Sri Ruthra Kaliamman Temple. All Rights Reserved.</span>
+            <span><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></span>
+        </div>
+    </footer>
+
+</body>
+
+</html>

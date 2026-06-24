@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navarathiri Performance Booking | Sri Ruthra Kaliamman Temple</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --maroon: #7a1228;
+            --maroon-dark: #5a0d1e;
+            --gold: #c9a227;
+            --gold-light: #f5e6bf;
+            --cream: #fdf8ef;
+            --text: #2e1a12;
+            --muted: #8a7666;
+            --border: #e8d9c0;
+            --ok: #3f7a4d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .topbar {
+            background: var(--maroon);
+            color: #fff;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .topbar .brand {
+            font-weight: 700;
+            font-size: .95rem;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        .topbar a {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: .85rem;
+            font-weight: 500;
+        }
+
+        .topbar a:hover {
+            text-decoration: underline;
+        }
+
+        .page-header {
+            background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+            color: #fff;
+            text-align: center;
+            padding: 48px 20px 56px;
+        }
+
+        .page-header .eyebrow {
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: .18em;
+            font-size: .75rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-header h1 {
+            font-size: 2.1rem;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #f0e3d0;
+            font-size: .95rem;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .closing-badge {
+            display: inline-block;
+            margin-top: 18px;
+            background: var(--gold);
+            color: var(--maroon-dark);
+            font-weight: 700;
+            font-size: .85rem;
+            padding: 8px 18px;
+            border-radius: 30px;
+        }
+
+        .container {
+            max-width: 880px;
+            margin: -30px auto 0;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 28px 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 14px rgba(122, 18, 40, .06);
+        }
+
+        .intro-card h2 {
+            color: var(--maroon);
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .intro-card ul {
+            margin: 10px 0 10px 22px;
+        }
+
+        .intro-card li {
+            margin-bottom: 6px;
+            font-size: .95rem;
+        }
+
+        .note {
+            background: var(--gold-light);
+            border-left: 4px solid var(--gold);
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: .9rem;
+            margin-top: 14px;
+        }
+
+        .note strong {
+            color: var(--maroon-dark);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .section-number {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--maroon);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .section-header h2 {
+            color: var(--maroon);
+            font-size: 1.2rem;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            font-size: .85rem;
+            margin-top: 2px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: 700;
+            font-size: .92rem;
+            margin-bottom: 4px;
+        }
+
+        .field .hint {
+            display: block;
+            font-size: .78rem;
+            color: var(--muted);
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+
+        .req {
+            color: var(--maroon);
+            font-weight: 700;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="time"],
+        input[type="number"],
+        input[type="url"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Lato', sans-serif;
+            font-size: .95rem;
+            color: var(--text);
+            background: #fffdf9;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 162, 39, .18);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            font-size: .92rem;
+            cursor: pointer;
+        }
+
+        .radio-group input {
+            width: auto;
+            accent-color: var(--maroon);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .checkbox-grid label {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: .9rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .checkbox-grid input {
+            width: auto;
+            margin-top: 3px;
+            accent-color: var(--maroon);
+        }
+
+        @media (max-width:640px) {
+            .checkbox-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width:420px) {
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .day-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .day-grid label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 4px;
+            font-size: .8rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: border-color .15s, background .15s;
+        }
+
+        .day-grid label:has(input:checked) {
+            border-color: var(--gold);
+            background: var(--gold-light);
+        }
+
+        .day-grid input {
+            width: auto;
+            accent-color: var(--maroon);
+        }
+
+        @media (max-width:680px) {
+            .day-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 24px;
+        }
+
+        @media (max-width:640px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        hr.div {
+            border: none;
+            border-top: 1px dashed var(--border);
+            margin: 24px 0;
+        }
+
+        .upload-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .upload-item .upload-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: .92rem;
+            font-weight: 700;
+        }
+
+        .badge {
+            font-size: .7rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .badge.required {
+            background: #fbe2e6;
+            color: var(--maroon);
+        }
+
+        .badge.optional {
+            background: #eef3ec;
+            color: var(--ok);
+        }
+
+        .upload-item .upload-desc {
+            font-size: .82rem;
+            color: var(--muted);
+        }
+
+        input[type="file"] {
+            font-size: .85rem;
+            width: 100%;
+            padding: 8px;
+            border: 1px dashed var(--border);
+            border-radius: 6px;
+            background: #fffdf8;
+        }
+
+        .checkbox-field {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: .92rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .checkbox-field input {
+            margin-top: 3px;
+            width: auto;
+            accent-color: var(--maroon);
+            transform: scale(1.15);
+        }
+
+        .submit-card {
+            text-align: center;
+        }
+
+        .submit-btn {
+            background: var(--maroon);
+            color: #fff;
+            border: none;
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 40px;
+            border-radius: 30px;
+            cursor: pointer;
+            letter-spacing: .02em;
+            transition: background .15s;
+        }
+
+        .submit-btn:hover {
+            background: var(--maroon-dark);
+        }
+
+        .submit-card p {
+            font-size: .82rem;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        .success-msg {
+            display: none;
+            background: #eef6ef;
+            border: 1px solid var(--ok);
+            color: #2c5536;
+            padding: 16px 18px;
+            border-radius: 8px;
+            font-size: .92rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .success-msg.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <span class="brand">Sri Ruthra Kaliamman Temple</span>
+        <a href="index.html">&larr; Back to Home</a>
+    </div>
+
+    <header class="page-header">
+        <div class="eyebrow">Navarathiri Festival</div>
+        <h1>Performance Booking Form</h1>
+        <p>Apply to present classical dance or music during our 9-day Navarathiri celebrations. Performance slots are
+            subject to availability and selection by the temple committee.</p>
+        <div class="closing-badge"><i class="fas fa-music"></i>&nbsp; 9 Days of Devotional Performances</div>
+    </header>
+
+    <div class="container">
+
+        <section class="card intro-card">
+            <h2>Guidelines</h2>
+            <ul>
+                <li>Open to individuals and groups performing classical dance (e.g. Bharatanatyam, Kuchipudi) or
+                    classical / devotional music (Carnatic vocal, instrumental, bhajans).</li>
+                <li>Performances are typically <strong>20–40 minutes</strong> per slot, depending on the day's schedule.
+                </li>
+                <li>Exact festival dates are confirmed closer to the event — please indicate your preferred day(s) out
+                    of the 9-day period, and we will match this against availability.</li>
+                <li>The temple provides a basic stage and sound system. Please indicate if you require any specific
+                    equipment.</li>
+            </ul>
+            <div class="note">
+                <strong>Confirmation:</strong> All applicants will be notified by e-mail whether their performance has
+                been scheduled, along with the confirmed date and time slot.
+            </div>
+            <div class="note">
+                <strong>Need help?</strong> Contact the Temple Admin Office at <strong>+65 6273 7470</strong> or
+                <strong>srkt@srkt.sg</strong> for any queries.
+            </div>
+        </section>
+
+        <div class="success-msg" id="successMsg">
+            Thank you! Your performance application has been recorded. We will email you once the festival schedule is
+            confirmed.
+        </div>
+
+        <form id="navForm">
+
+            <!-- Section I -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-number">I</div>
+                    <div>
+                        <h2>Performer / Group Details</h2>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="groupName">Performer / Group Name <span class="req">*</span></label>
+                    <input type="text" id="groupName" name="groupName" required>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="contactName">Contact Person <span class="req">*</span></label>
+                        <input type="text" id="contactName" name="contactName" required>
+                    </div>
+                    <div class="field">
+                        <label for="contactPhone">Contact Number <span class="req">*</span></label>
+                        <input type="tel" id="contactPhone" name="contactPhone" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="contactEmail">E-mail Address <span class="req">*</span></label>
+                    <input type="email" id="contactEmail" name="contactEmail" required>
+                </div>
+
+                <div class="field">
+                    <label for="numPerformers">Number of Performers <span class="req">*</span></label>
+                    <input type="number" id="numPerformers" name="numPerformers" min="1" required
+                        style="max-width:200px;">
+                </div>
+            </section>
+
+            <!-- Section II -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-number">II</div>
+                    <div>
+                        <h2>Performance Details</h2>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Type of Performance <span class="req">*</span></label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="performanceType" value="Bharatanatyam">
+                            Bharatanatyam</label>
+                        <label><input type="checkbox" name="performanceType" value="Kuchipudi / Other classical dance">
+                            Kuchipudi / Other classical dance</label>
+                        <label><input type="checkbox" name="performanceType" value="Carnatic Vocal"> Carnatic
+                            Vocal</label>
+                        <label><input type="checkbox" name="performanceType" value="Instrumental Music"> Instrumental
+                            Music</label>
+                        <label><input type="checkbox" name="performanceType" value="Bhajans / Devotional Songs"> Bhajans
+                            / Devotional Songs</label>
+                        <label><input type="checkbox" name="performanceType" value="Other"> Other</label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="otherPerformance">If "Other", please specify</label>
+                    <input type="text" id="otherPerformance" name="otherPerformance">
+                </div>
+
+                <div class="field">
+                    <label for="performanceTitle">Title / Theme of Performance</label>
+                    <input type="text" id="performanceTitle" name="performanceTitle">
+                </div>
+
+                <div class="field">
+                    <label for="duration">Estimated Duration Required <span class="req">*</span></label>
+                    <select id="duration" name="duration" required>
+                        <option value="">Select duration</option>
+                        <option value="Up to 15 minutes">Up to 15 minutes</option>
+                        <option value="15-20 minutes">15–20 minutes</option>
+                        <option value="20-30 minutes">20–30 minutes</option>
+                        <option value="30-40 minutes">30–40 minutes</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Preferred Day(s) of the 9-Day Festival <span class="req">*</span></label>
+                    <span class="hint">Select all days you are available to perform — exact dates will be confirmed by
+                        the temple office</span>
+                    <div class="day-grid">
+                        <label><input type="checkbox" name="preferredDay" value="Day 1"> Day 1</label>
+                        <label><input type="checkbox" name="preferredDay" value="Day 2"> Day 2</label>
+                        <label><input type="checkbox" name="preferredDay" value="Day 3"> Day 3</label>
+                        <label><input type="checkbox" name="preferredDay" value="Day 4"> Day 4</label>
+                        <label><input type="checkbox" name="preferredDay" value="Day 5"> Day 5</label>
+                        <label><input type="checkbox" name="preferredDay" value="Day 6"> Day 6</label>
+                        <label><input type="checkbox" name="preferredDay" value="Day 7"> Day 7</label>
+                        <label><input type="checkbox" name="preferredDay" value="Day 8"> Day 8</label>
+                        <label><input type="checkbox" name="preferredDay" value="Day 9"> Day 9</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section III -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-number">III</div>
+                    <div>
+                        <h2>Requirements &amp; Portfolio</h2>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Equipment / Sound Requirements</label>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" name="equipment" value="Microphone(s)"> Microphone(s)</label>
+                        <label><input type="checkbox" name="equipment" value="Speaker / Sound system"> Speaker / Sound
+                            system</label>
+                        <label><input type="checkbox" name="equipment" value="Music player / Aux connection"> Music
+                            player / Aux connection</label>
+                        <label><input type="checkbox" name="equipment" value="Instrument power points"> Instrument power
+                            points</label>
+                        <label><input type="checkbox" name="equipment" value="Other"> Other</label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="equipmentOther">Other equipment / special requirements</label>
+                    <textarea id="equipmentOther" name="equipmentOther"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="bio">Brief Bio / Description of the Item</label>
+                    <span class="hint">Tell us a little about your group and the performance you plan to present</span>
+                    <textarea id="bio" name="bio"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="portfolioLink">Portfolio / Video Link (optional)</label>
+                    <span class="hint">Link to a YouTube video or social media post of a previous performance</span>
+                    <input type="url" id="portfolioLink" name="portfolioLink" placeholder="https://">
+                </div>
+
+                <div class="upload-item">
+                    <div class="upload-title">Sample Recording / Photos <span class="badge optional">Optional</span>
+                    </div>
+                    <div class="upload-desc">You may upload a short video, audio recording, or photos of a past
+                        performance.</div>
+                    <input type="file" name="samplemedia" multiple>
+                </div>
+            </section>
+
+            <!-- Section IV -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-number">IV</div>
+                    <div>
+                        <h2>Declaration</h2>
+                    </div>
+                </div>
+                <div class="checkbox-field">
+                    <input type="checkbox" id="declaration" name="declaration" required>
+                    <label for="declaration">I confirm that the information provided is accurate, and I understand that
+                        performance slots are subject to availability and final confirmation by the temple committee.
+                        <span class="req">*</span></label>
+                </div>
+            </section>
+
+            <!-- Submit -->
+            <section class="card submit-card">
+                <button type="submit" class="submit-btn">Submit Application</button>
+                <p>Results will be communicated via the e-mail address provided above.</p>
+            </section>
+
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('navForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            // NOTE: This is a front-end demo. Connect this form to the temple's
+            // backend / email service to actually receive submissions.
+            document.getElementById('successMsg').classList.add('show');
+            document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth' });
+            this.reset();
+        });
+    </script>
+
+</body>
+
+</html>

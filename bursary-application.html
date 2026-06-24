@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship &amp; Bursary Awards Application | Sri Ruthra Kaliamman Temple</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #7a1228;
+            --maroon-dark: #5a0d1e;
+            --gold: #c9a227;
+            --gold-light: #f5e6bf;
+            --cream: #fdf8ef;
+            --text: #2e1a12;
+            --muted: #8a7666;
+            --border: #e8d9c0;
+            --ok: #3f7a4d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Top bar */
+        .topbar {
+            background: var(--maroon);
+            color: #fff;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .topbar .brand {
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .topbar a {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .topbar a:hover {
+            text-decoration: underline;
+        }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+            color: #fff;
+            text-align: center;
+            padding: 48px 20px 56px;
+        }
+
+        .page-header .eyebrow {
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-header h1 {
+            font-size: 2.1rem;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #f0e3d0;
+            font-size: 0.95rem;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .closing-badge {
+            display: inline-block;
+            margin-top: 18px;
+            background: var(--gold);
+            color: var(--maroon-dark);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 8px 18px;
+            border-radius: 30px;
+            letter-spacing: 0.02em;
+        }
+
+        /* Container */
+        .container {
+            max-width: 880px;
+            margin: -30px auto 0;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 28px 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 14px rgba(122, 18, 40, 0.06);
+        }
+
+        /* Intro card */
+        .intro-card h2 {
+            color: var(--maroon);
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .intro-card ul {
+            margin: 10px 0 10px 22px;
+        }
+
+        .intro-card li {
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .note {
+            background: var(--gold-light);
+            border-left: 4px solid var(--gold);
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-top: 14px;
+        }
+
+        .note strong {
+            color: var(--maroon-dark);
+        }
+
+        /* Section header */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .section-number {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--maroon);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .section-header h2 {
+            color: var(--maroon);
+            font-size: 1.2rem;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+
+        /* Fields */
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+        }
+
+        .field .hint {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--muted);
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+
+        .req {
+            color: var(--maroon);
+            font-weight: 700;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Lato', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: #fffdf9;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+
+        .radio-group input {
+            width: auto;
+            accent-color: var(--maroon);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 24px;
+        }
+
+        @media (max-width:640px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .subgroup {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px;
+            background: #fffdf8;
+        }
+
+        .subgroup h3 {
+            color: var(--maroon-dark);
+            font-size: 1rem;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--gold-light);
+        }
+
+        hr.div {
+            border: none;
+            border-top: 1px dashed var(--border);
+            margin: 24px 0;
+        }
+
+        /* File upload */
+        .upload-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .upload-item .upload-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .badge.required {
+            background: #fbe2e6;
+            color: var(--maroon);
+        }
+
+        .badge.optional {
+            background: #eef3ec;
+            color: var(--ok);
+        }
+
+        .upload-item .upload-desc {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        input[type="file"] {
+            font-size: 0.85rem;
+            width: 100%;
+            padding: 8px;
+            border: 1px dashed var(--border);
+            border-radius: 6px;
+            background: #fffdf8;
+        }
+
+        /* PDPA box */
+        .pdpa-box {
+            background: #fbf6ea;
+            border: 1px solid var(--gold-light);
+            border-radius: 8px;
+            padding: 16px 18px;
+            font-size: 0.88rem;
+            margin-bottom: 16px;
+        }
+
+        .pdpa-box ol {
+            margin: 8px 0 0 20px;
+        }
+
+        .pdpa-box li {
+            margin-bottom: 4px;
+        }
+
+        .checkbox-field {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .checkbox-field input {
+            margin-top: 3px;
+            width: auto;
+            accent-color: var(--maroon);
+            transform: scale(1.15);
+        }
+
+        /* Submit */
+        .submit-card {
+            text-align: center;
+        }
+
+        .submit-btn {
+            background: var(--maroon);
+            color: #fff;
+            border: none;
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 40px;
+            border-radius: 30px;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            transition: background .15s;
+        }
+
+        .submit-btn:hover {
+            background: var(--maroon-dark);
+        }
+
+        .submit-card p {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        /* Success message */
+        .success-msg {
+            display: none;
+            background: #eef6ef;
+            border: 1px solid var(--ok);
+            color: #2c5536;
+            padding: 16px 18px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .success-msg.show {
+            display: block;
+        }
+
+        fieldset {
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <span class="brand">Sri Ruthra Kaliamman Temple</span>
+        <a href="index.html">&larr; Back to Home</a>
+    </div>
+
+    <header class="page-header">
+        <div class="eyebrow">Community Programs</div>
+        <h1>Scholarship &amp; Bursary Awards</h1>
+        <p>Supporting students in their educational journey since 1998. Please read the eligibility criteria and
+            instructions below before completing this form.</p>
+        <div class="closing-badge">Closing Date: 30 November</div>
+    </header>
+
+    <div class="container">
+
+        <!-- Intro / Eligibility -->
+        <section class="card intro-card">
+            <h2>Eligibility Criteria</h2>
+            <p style="font-size:0.95rem;">To apply for any award administered by the SRKT Management Committee (MC), the
+                applicant must:</p>
+            <ul>
+                <li>Be a Hindu (the MC may also consider other deserving and needy non-Hindu applicants).</li>
+                <li>Be a Singapore Citizen, child of a Singapore Citizen, or a Singapore Permanent Resident.</li>
+                <li>Currently be studying in a Primary, Secondary or Government-Aided School in the vicinity of the
+                    temple, or in a Tertiary institution (under MOE) in Singapore.</li>
+                <li>Be from a household with a per capita income of $1,200 or less.</li>
+                <li>Other deserving applicants may be considered on a case-by-case basis, e.g. children of parents who
+                    actively volunteer at SRKT.</li>
+            </ul>
+            <div class="note">
+                <strong>Supporting documents required:</strong> Birth certificate, 2025 school examination results, PSLE
+                result slip (Primary 6 students), 'O' level results &amp; admission letter (if applicable), tertiary
+                institution status letter (if applicable), and proof of parents' income (payslips / CPF statement / IRAS
+                statement). Applications without these documents will not be considered.
+            </div>
+            <div class="note">
+                <strong>Bank details for payment:</strong> Recipient bank account details are not required at this
+                stage. If your application is approved, the temple office will contact you separately to collect this
+                information.
+            </div>
+            <div class="note">
+                <strong>Need help?</strong> For any clarifications on this form or your application, please contact the
+                Temple Admin Office at <strong>+65 6273 7470</strong> or <strong>srkt@srkt.sg</strong>.
+            </div>
+        </section>
+
+        <div class="success-msg" id="successMsg">
+            Thank you! Your application details have been recorded. Our team will review your submission and reach out
+            via the email address provided.
+        </div>
+
+        <form id="bursaryForm">
+
+            <!-- Section I -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-number">I</div>
+                    <div>
+                        <h2>Applicant's Particulars</h2>
+                        <div class="section-sub">Information about the student applying</div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="applicantName">Full Name <span class="req">*</span></label>
+                    <span class="hint">As in Birth Certificate / NRIC</span>
+                    <input type="text" id="applicantName" name="applicantName" required>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="applicantNric">Birth Cert / NRIC Number <span class="req">*</span></label>
+                        <input type="text" id="applicantNric" name="applicantNric" required>
+                    </div>
+                    <div class="field">
+                        <label for="applicantDob">Date of Birth <span class="req">*</span></label>
+                        <input type="date" id="applicantDob" name="applicantDob" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Nationality <span class="req">*</span></label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="nationality" value="Singaporean" required> Singaporean</label>
+                        <label><input type="radio" name="nationality" value="Singapore PR"> Singapore PR</label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="homeAddress">Home Address <span class="req">*</span></label>
+                    <textarea id="homeAddress" name="homeAddress" required></textarea>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Gender <span class="req">*</span></label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="gender" value="Male" required> Male</label>
+                            <label><input type="radio" name="gender" value="Female"> Female</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="religion">Religion <span class="req">*</span></label>
+                        <input type="text" id="religion" name="religion" required>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="schoolName">Name of School <span class="req">*</span></label>
+                        <input type="text" id="schoolName" name="schoolName" required>
+                    </div>
+                    <div class="field">
+                        <label for="schoolClass">Class <span class="req">*</span></label>
+                        <span class="hint">e.g. Primary 6, Sec 2, JC1, Year 1 Poly</span>
+                        <input type="text" id="schoolClass" name="schoolClass" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="studentEmail">Student's E-mail Address <span class="req">*</span></label>
+                    <span class="hint">All communication regarding this application will be sent to this email</span>
+                    <input type="email" id="studentEmail" name="studentEmail" required>
+                </div>
+
+                <div class="field">
+                    <label>Willing to volunteer in temple activities / events? <span class="req">*</span></label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="applicantVolunteer" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="applicantVolunteer" value="No"> No</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section II -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-number">II</div>
+                    <div>
+                        <h2>Parents' Particulars</h2>
+                        <div class="section-sub">Please complete for both parents where applicable</div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="gap:20px;">
+                    <!-- FATHER -->
+                    <div class="subgroup">
+                        <h3>Father</h3>
+                        <div class="field">
+                            <label for="fatherName">Name</label>
+                            <span class="hint">As in Birth Certificate / NRIC</span>
+                            <input type="text" id="fatherName" name="fatherName">
+                        </div>
+                        <div class="field">
+                            <label for="fatherNationality">Nationality</label>
+                            <input type="text" id="fatherNationality" name="fatherNationality">
+                        </div>
+                        <div class="field">
+                            <label for="fatherNric">NRIC Number</label>
+                            <input type="text" id="fatherNric" name="fatherNric">
+                        </div>
+                        <div class="field">
+                            <label for="fatherOccupation">Occupation</label>
+                            <input type="text" id="fatherOccupation" name="fatherOccupation">
+                        </div>
+                        <div class="field">
+                            <label for="fatherIncome">Gross Monthly Income</label>
+                            <input type="text" id="fatherIncome" name="fatherIncome" placeholder="$">
+                        </div>
+                        <div class="field">
+                            <label for="fatherContact">Contact Number</label>
+                            <input type="tel" id="fatherContact" name="fatherContact">
+                        </div>
+                        <div class="field">
+                            <label for="fatherEmail">E-mail Address</label>
+                            <input type="email" id="fatherEmail" name="fatherEmail">
+                        </div>
+                        <div class="field">
+                            <label>Current volunteer at the temple?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="fatherCurrentVolunteer" value="Yes"> Yes</label>
+                                <label><input type="radio" name="fatherCurrentVolunteer" value="No"> No</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Willing to volunteer at temple events?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="fatherWillingVolunteer" value="Yes"> Yes</label>
+                                <label><input type="radio" name="fatherWillingVolunteer" value="No"> No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MOTHER -->
+                    <div class="subgroup">
+                        <h3>Mother</h3>
+                        <div class="field">
+                            <label for="motherName">Name</label>
+                            <span class="hint">As in Birth Certificate / NRIC</span>
+                            <input type="text" id="motherName" name="motherName">
+                        </div>
+                        <div class="field">
+                            <label for="motherNationality">Nationality</label>
+                            <input type="text" id="motherNationality" name="motherNationality">
+                        </div>
+                        <div class="field">
+                            <label for="motherNric">NRIC Number</label>
+                            <input type="text" id="motherNric" name="motherNric">
+                        </div>
+                        <div class="field">
+                            <label for="motherOccupation">Occupation</label>
+                            <input type="text" id="motherOccupation" name="motherOccupation">
+                        </div>
+                        <div class="field">
+                            <label for="motherIncome">Gross Monthly Income</label>
+                            <input type="text" id="motherIncome" name="motherIncome" placeholder="$">
+                        </div>
+                        <div class="field">
+                            <label for="motherContact">Contact Number</label>
+                            <input type="tel" id="motherContact" name="motherContact">
+                        </div>
+                        <div class="field">
+                            <label for="motherEmail">E-mail Address</label>
+                            <input type="email" id="motherEmail" name="motherEmail">
+                        </div>
+                        <div class="field">
+                            <label>Current volunteer at the temple?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="motherCurrentVolunteer" value="Yes"> Yes</label>
+                                <label><input type="radio" name="motherCurrentVolunteer" value="No"> No</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Willing to volunteer at temple events?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="motherWillingVolunteer" value="Yes"> Yes</label>
+                                <label><input type="radio" name="motherWillingVolunteer" value="No"> No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="div">
+
+                <div class="field">
+                    <label>Is any of your brother/sister also applying for the SRKT Scholarship &amp; Bursary award?
+                        <span class="req">*</span></label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="siblingApplying" value="Yes" required
+                                onchange="toggleSiblingDetails()"> Yes</label>
+                        <label><input type="radio" name="siblingApplying" value="No" required
+                                onchange="toggleSiblingDetails()"> No</label>
+                    </div>
+                </div>
+                <div class="field" id="siblingDetailsField" style="display:none;">
+                    <label for="siblingDetails">If yes, please provide details (name and class of sibling)</label>
+                    <textarea id="siblingDetails" name="siblingDetails"></textarea>
+                </div>
+            </section>
+
+            <!-- Section III -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-number">III</div>
+                    <div>
+                        <h2>Supporting Documents</h2>
+                        <div class="section-sub">Please upload clear scans or photos (PDF / JPG / PNG)</div>
+                    </div>
+                </div>
+
+                <div class="upload-item">
+                    <div class="upload-title">Applicant's Birth Certificate <span class="badge required">Required</span>
+                    </div>
+                    <input type="file" name="docBirthCert" required>
+                </div>
+
+                <div class="upload-item">
+                    <div class="upload-title">Results of all school examinations / assessments in 2025 <span
+                            class="badge required">Required</span></div>
+                    <input type="file" name="docExamResults" required multiple>
+                </div>
+
+                <div class="upload-item">
+                    <div class="upload-title">PSLE Result Slip <span class="badge optional">Primary 6 students
+                            only</span></div>
+                    <div class="upload-desc">Must be a certified copy. Please submit within 3 days of PSLE results
+                        release, or your application may be disqualified.</div>
+                    <input type="file" name="docPsle">
+                </div>
+
+                <div class="upload-item">
+                    <div class="upload-title">'O' Level Results &amp; Admission Letter <span class="badge optional">If
+                            applicable</span></div>
+                    <div class="upload-desc">Include Prelim results, Singapore-Cambridge GCE 'O' Level results, and
+                        admission letter to JC / Poly / ITE.</div>
+                    <input type="file" name="docOLevel" multiple>
+                </div>
+
+                <div class="upload-item">
+                    <div class="upload-title">Tertiary Institution Status Letter <span class="badge optional">If
+                            applicable</span></div>
+                    <input type="file" name="docTertiary">
+                </div>
+
+                <div class="upload-item">
+                    <div class="upload-title">Proof of Parents' Income <span class="badge required">Required</span>
+                    </div>
+                    <div class="upload-desc">Latest pay slips, or if unemployed, latest CPF contribution statement or
+                        IRAS income tax statement, for all working family members at the same address.</div>
+                    <input type="file" name="docIncomeProof" required multiple>
+                </div>
+
+                <div class="upload-item">
+                    <div class="upload-title">Other Supporting Document(s) <span class="badge optional">Optional</span>
+                    </div>
+                    <div class="upload-desc">Any other document(s) to help establish your need for support.</div>
+                    <input type="file" name="docOther" multiple>
+                </div>
+
+                <div class="upload-item">
+                    <div class="upload-title">School Principal's Endorsement <span
+                            class="badge optional">Optional</span></div>
+                    <div class="upload-desc">If you have already obtained your school's endorsement (signature &amp;
+                        school stamp), you may upload the scanned page here. Otherwise, this page may be mailed or
+                        submitted in person to the Temple Admin Office at a later date. For any clarifications, please
+                        contact the temple office.</div>
+                    <input type="file" name="docEndorsement">
+                </div>
+            </section>
+
+            <!-- Section IV -->
+            <section class="card">
+                <div class="section-header">
+                    <div class="section-number">IV</div>
+                    <div>
+                        <h2>PDPA Consent &amp; Declaration</h2>
+                        <div class="section-sub">Personal Data Protection Act 2012</div>
+                    </div>
+                </div>
+
+                <div class="pdpa-box">
+                    By submitting this application form, I consent to Sri Ruthra Kaliamman Temple:
+                    <ol>
+                        <li>Collecting, using and disclosing my / my family's personal data, as provided in this
+                            application form.</li>
+                        <li>Collecting my / my family's personal information, such as copies of NRIC, Birth Certificate
+                            and education certificates, in accordance with the Personal Data Protection Act.</li>
+                        <li>Sending me promotional e-mails from Sri Ruthra Kaliamman Temple.</li>
+                    </ol>
+                </div>
+
+                <div class="checkbox-field">
+                    <input type="checkbox" id="pdpaConsent" name="pdpaConsent" required>
+                    <label for="pdpaConsent">I have read and agree to the PDPA consent terms above. <span
+                            class="req">*</span></label>
+                </div>
+
+                <hr class="div">
+
+                <div class="field">
+                    <label>Declaration <span class="req">*</span></label>
+                    <span class="hint">I have read the rules and regulations attached to this form, and confirm that the
+                        information given in this application is true and correct to the best of my knowledge.</span>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="declarantName">Name of Parent / Guardian <span class="req">*</span></label>
+                        <span class="hint">Typing your name here serves as your signature</span>
+                        <input type="text" id="declarantName" name="declarantName" required>
+                    </div>
+                    <div class="field">
+                        <label>Relationship to Applicant <span class="req">*</span></label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="declarantRelation" value="Father" required> Father</label>
+                            <label><input type="radio" name="declarantRelation" value="Mother" required> Mother</label>
+                            <label><input type="radio" name="declarantRelation" value="Guardian" required>
+                                Guardian</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="declarationDate">Date <span class="req">*</span></label>
+                    <input type="date" id="declarationDate" name="declarationDate" required style="max-width:220px;">
+                </div>
+
+                <div class="checkbox-field">
+                    <input type="checkbox" id="declarationConfirm" name="declarationConfirm" required>
+                    <label for="declarationConfirm">I confirm that the above declaration is true and accurate. <span
+                            class="req">*</span></label>
+                </div>
+            </section>
+
+            <!-- Submit -->
+            <section class="card submit-card">
+                <button type="submit" class="submit-btn">Submit Application</button>
+                <p>Late or incomplete submissions will not be considered. SRKT's Selection Committee and Management
+                    Committee's decisions are final.</p>
+            </section>
+
+        </form>
+    </div>
+
+    <script>
+        function toggleSiblingDetails() {
+            const yes = document.querySelector('input[name="siblingApplying"][value="Yes"]');
+            document.getElementById('siblingDetailsField').style.display = yes.checked ? 'block' : 'none';
+        }
+
+        document.getElementById('bursaryForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            // NOTE: This is a front-end demo. Connect this form to the temple's
+            // backend / email service to actually receive submissions.
+            document.getElementById('successMsg').classList.add('show');
+            document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth' });
+            this.reset();
+        });
+    </script>
+
+</body>
+
+</html>
