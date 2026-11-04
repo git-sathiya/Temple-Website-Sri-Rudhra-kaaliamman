@@ -245,3 +245,21 @@ CREATE INDEX IF NOT EXISTS idx_volunteers_email ON public.volunteers (email);
 CREATE INDEX IF NOT EXISTS idx_hall_bookings_date ON public.hall_bookings (event_date);
 CREATE INDEX IF NOT EXISTS idx_navarathiri_bookings_email ON public.navarathiri_bookings (contact_email);
 CREATE INDEX IF NOT EXISTS idx_bursary_applications_nric ON public.bursary_applications (applicant_nric);
+
+-- ------------------------------------------
+-- 6. Storage Bucket & Policies for Form Attachments (Bursary, Navarathiri)
+-- ------------------------------------------
+-- Create a private bucket for submitted attachments (Birth Cert, Income Proof, Media, etc.)
+INSERT INTO storage.buckets (id, name, public) 
+VALUES ('temple-attachments', 'temple-attachments', false)
+ON CONFLICT (id) DO NOTHING;
+
+-- Policy: Allow public applicants to upload attachments during submission
+CREATE POLICY "Allow public upload to temple-attachments"
+ON storage.objects FOR INSERT
+WITH CHECK (bucket_id = 'temple-attachments');
+
+-- Policy: Allow only authenticated admins to view/download attachments (PDPA Compliant)
+CREATE POLICY "Allow authenticated admin read on temple-attachments"
+ON storage.objects FOR SELECT
+USING (bucket_id = 'temple-attachments' AND auth.role() = 'authenticated');
