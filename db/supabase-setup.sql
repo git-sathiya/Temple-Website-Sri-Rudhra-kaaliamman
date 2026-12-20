@@ -263,3 +263,26 @@ WITH CHECK (bucket_id = 'temple-attachments');
 CREATE POLICY "Allow authenticated admin read on temple-attachments"
 ON storage.objects FOR SELECT
 USING (bucket_id = 'temple-attachments' AND auth.role() = 'authenticated');
+
+-- ------------------------------------------
+-- 7. Admin DELETE Policies (Authenticated Admins Only — for Date-Range Cleanup)
+-- ------------------------------------------
+CREATE POLICY "Enable admin delete for volunteers"
+ON public.volunteers FOR DELETE
+USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Enable admin delete for hall_bookings"
+ON public.hall_bookings FOR DELETE
+USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Enable admin delete for navarathiri_bookings"
+ON public.navarathiri_bookings FOR DELETE
+USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Enable admin delete for bursary_applications"
+ON public.bursary_applications FOR DELETE
+USING (auth.role() = 'authenticated');
+
+CREATE POLICY "Allow authenticated admin delete on temple-attachments"
+ON storage.objects FOR DELETE
+USING (bucket_id = 'temple-attachments' AND auth.role() = 'authenticated');

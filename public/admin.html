@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal — Sri Ruthra Kaliamman Temple</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/temple.css">
+    <style>
+        body {
+            background: #f8f5f0;
+            color: #1f2937;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            margin: 0;
+        }
+
+        .admin-header {
+            background: #5c1616;
+            color: #fff;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .admin-header h1 {
+            font-size: 1.15rem;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .admin-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+
+        .admin-btn {
+            background: #b45309;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .admin-btn:hover {
+            background: #92400e;
+        }
+
+        .admin-btn.secondary {
+            background: #fff;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+
+        .admin-btn.secondary:hover {
+            background: #f3f4f6;
+        }
+
+        .admin-btn.small {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+
+        .admin-btn.danger {
+            background: #b91c1c;
+        }
+
+        .admin-btn.danger:hover {
+            background: #991b1b;
+        }
+
+        .cleanup-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+        }
+
+        .cleanup-bar input[type="date"] {
+            width: auto;
+            min-width: 155px;
+            padding: 6px 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.88rem;
+        }
+
+        .cleanup-preview {
+            display: none;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+
+        .status-box {
+            display: none;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            margin-bottom: 14px;
+        }
+
+        .admin-container {
+            max-width: 1280px;
+            margin: 28px auto;
+            padding: 0 20px;
+        }
+
+        .login-card {
+            max-width: 420px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 10px;
+            padding: 28px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .login-card h2 {
+            margin: 0 0 6px;
+            color: #5c1616;
+            font-size: 1.35rem;
+        }
+
+        .login-card p {
+            margin: 0 0 20px;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .form-field {
+            margin-bottom: 14px;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-field input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+
+        .error-box {
+            display: none;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            margin-bottom: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            background: #fff;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: #5c1616;
+            color: #fff;
+            border-color: #5c1616;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .toolbar input[type="search"] {
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            min-width: 260px;
+            font-size: 0.9rem;
+        }
+
+        .table-wrap {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+            white-space: nowrap;
+        }
+
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .muted {
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .modal-card {
+            background: #fff;
+            border-radius: 10px;
+            max-width: 720px;
+            width: 100%;
+            padding: 24px;
+            margin-top: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 8px 14px;
+            font-size: 0.88rem;
+        }
+
+        .detail-key {
+            font-weight: 600;
+            color: #4b5563;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="admin-header">
+        <h1>Sri Ruthra Kaliamman Temple — Admin Portal</h1>
+        <div class="admin-header-actions">
+            <span id="adminUserEmail" class="muted" style="color:#fde68a;"></span>
+            <a href="index.html" class="admin-btn secondary small" style="text-decoration:none;">Back to Site</a>
+            <button id="logoutBtn" class="admin-btn small" style="display:none;">Sign Out</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <!-- Login View -->
+        <section id="loginSection" class="login-card">
+            <h2>Admin Sign In</h2>
+            <p>Sign in with your temple admin account to view submissions and download attachments.</p>
+            <div id="loginError" class="error-box" role="alert"></div>
+            <form id="loginForm">
+                <div class="form-field">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required autocomplete="email" placeholder="srktemple.admin@gmail.com">
+                </div>
+                <div class="form-field">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required autocomplete="current-password">
+                </div>
+                <button type="submit" id="loginSubmitBtn" class="admin-btn" style="width:100%;padding:11px;">Sign In</button>
+            </form>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="dashboardSection" style="display:none;">
+            <div class="tabs" id="tableTabs">
+                <button class="tab-btn active" data-table="bursary_applications">Bursary Applications</button>
+                <button class="tab-btn" data-table="volunteers">Volunteers</button>
+                <button class="tab-btn" data-table="hall_bookings">Hall Bookings</button>
+                <button class="tab-btn" data-table="navarathiri_bookings">Navarathiri Bookings</button>
+            </div>
+
+            <div class="toolbar">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <input type="search" id="searchInput" placeholder="Search name, email, phone, NRIC...">
+                    <span id="rowCountLabel" class="muted"></span>
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <button id="refreshBtn" class="admin-btn secondary">Refresh</button>
+                    <button id="exportCsvBtn" class="admin-btn">Export CSV</button>
+                </div>
+            </div>
+
+            <div class="cleanup-bar">
+                <strong>Cleanup by Date Range:</strong>
+                <label for="cleanupFrom">From</label>
+                <input type="date" id="cleanupFrom">
+                <label for="cleanupTo">To</label>
+                <input type="date" id="cleanupTo">
+                <button id="cleanupBtn" type="button" class="admin-btn danger small">Delete Records &amp; Files in Range</button>
+                <span class="muted">Tip: Export CSV before deleting.</span>
+            </div>
+
+            <div id="cleanupPreview" class="cleanup-preview" role="status"></div>
+            <div id="dashStatus" class="status-box" role="status"></div>
+            <div id="dashError" class="error-box" role="alert"></div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead id="tableHead"></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Submission Details Modal -->
+    <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle" style="margin:0;color:#5c1616;">Submission Details</h3>
+                <button id="closeModalBtn" class="admin-btn secondary small">Close</button>
+            </div>
+            <div id="modalContent" class="detail-grid"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+
+</html>

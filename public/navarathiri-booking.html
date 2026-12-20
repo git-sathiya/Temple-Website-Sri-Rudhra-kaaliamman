@@ -690,14 +690,34 @@
         </form>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/supabase-client.js"></script>
     <script>
-        document.getElementById('navForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-            // NOTE: This is a front-end demo. Connect this form to the temple's
-            // backend / email service to actually receive submissions.
-            document.getElementById('successMsg').classList.add('show');
-            document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth' });
-            this.reset();
+        TempleSupabase.wireForm({
+            formId: 'navForm',
+            table: 'navarathiri_bookings',
+            storageFolder: 'navarathiri',
+            fileFields: [
+                { inputName: 'samplemedia', column: 'sample_media_urls', multiple: true },
+            ],
+            buildPayload: (form, { val, checkedValues, isChecked }) => ({
+                group_name: val(form, 'groupName'),
+                contact_name: val(form, 'contactName'),
+                contact_phone: val(form, 'contactPhone'),
+                contact_email: val(form, 'contactEmail'),
+                num_performers: parseInt(val(form, 'numPerformers'), 10),
+                performance_types: checkedValues(form, 'performanceType'),
+                other_performance: val(form, 'otherPerformance'),
+                performance_title: val(form, 'performanceTitle'),
+                duration: val(form, 'duration'),
+                preferred_days: checkedValues(form, 'preferredDay'),
+                equipment: checkedValues(form, 'equipment'),
+                equipment_other: val(form, 'equipmentOther'),
+                bio: val(form, 'bio'),
+                portfolio_link: val(form, 'portfolioLink'),
+                declaration: isChecked(form, 'declaration'),
+            }),
         });
     </script>
 

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Volunteer Sign-Up | Sri Ruthra Kaliamman Temple</title>
-    <link rel="stylesheet" href="temple.css">
+    <link rel="stylesheet" href="assets/css/temple.css">
 </head>
 
 <body>
@@ -504,6 +504,9 @@
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/supabase-client.js"></script>
     <script>
         function toggleNav() {
             document.getElementById('navLinks').classList.toggle('open');
@@ -512,12 +515,39 @@
             const yes = document.querySelector('input[name="hasExperience"][value="Yes"]');
             document.getElementById('experienceField').style.display = yes.checked ? 'block' : 'none';
         }
-        document.getElementById('volunteerForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-            const msg = document.getElementById('successMsg');
-            msg.classList.add('show');
-            msg.scrollIntoView({ behavior: 'smooth' });
-            this.reset();
+        TempleSupabase.wireForm({
+            formId: 'volunteerForm',
+            table: 'volunteers',
+            buildPayload: (form, { val, checkedValues, isChecked }) => ({
+                full_name: val(form, 'fullName'),
+                dob: val(form, 'dob'),
+                gender: val(form, 'gender'),
+                nationality: val(form, 'nationality'),
+                nric: val(form, 'nric'),
+                phone: val(form, 'phone'),
+                email: val(form, 'email'),
+                address: val(form, 'address'),
+                roles: checkedValues(form, 'roles'),
+                roles_other: val(form, 'rolesOther'),
+                days: checkedValues(form, 'days'),
+                time_slots: checkedValues(form, 'timeSlots'),
+                commitment: val(form, 'commitment'),
+                has_experience: val(form, 'hasExperience'),
+                experience_details: val(form, 'experienceDetails'),
+                skills: val(form, 'skills'),
+                languages: checkedValues(form, 'languages'),
+                languages_other: val(form, 'languagesOther'),
+                is_member: val(form, 'isMember'),
+                hear_about: val(form, 'hearAbout'),
+                emergency_name: val(form, 'emergencyName'),
+                emergency_relation: val(form, 'emergencyRelation'),
+                emergency_phone: val(form, 'emergencyPhone'),
+                pdpa_consent: isChecked(form, 'pdpaConsent'),
+                declarant_name: val(form, 'declarantName'),
+                declaration_date: val(form, 'declarationDate'),
+                declaration_confirm: isChecked(form, 'declarationConfirm'),
+            }),
+            onReset: toggleExperience,
         });
     </script>
 </body>

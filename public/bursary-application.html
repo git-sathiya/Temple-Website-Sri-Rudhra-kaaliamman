@@ -846,19 +846,64 @@
         </form>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/supabase-client.js"></script>
     <script>
         function toggleSiblingDetails() {
             const yes = document.querySelector('input[name="siblingApplying"][value="Yes"]');
             document.getElementById('siblingDetailsField').style.display = yes.checked ? 'block' : 'none';
         }
 
-        document.getElementById('bursaryForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-            // NOTE: This is a front-end demo. Connect this form to the temple's
-            // backend / email service to actually receive submissions.
-            document.getElementById('successMsg').classList.add('show');
-            document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth' });
-            this.reset();
+        TempleSupabase.wireForm({
+            formId: 'bursaryForm',
+            table: 'bursary_applications',
+            storageFolder: 'bursary',
+            fileFields: [
+                { inputName: 'docBirthCert', column: 'doc_birth_cert_url', multiple: false },
+                { inputName: 'docExamResults', column: 'doc_exam_results_urls', multiple: true },
+                { inputName: 'docPsle', column: 'doc_psle_url', multiple: false },
+                { inputName: 'docOLevel', column: 'doc_o_level_urls', multiple: true },
+                { inputName: 'docTertiary', column: 'doc_tertiary_url', multiple: false },
+                { inputName: 'docIncomeProof', column: 'doc_income_proof_urls', multiple: true },
+                { inputName: 'docOther', column: 'doc_other_urls', multiple: true },
+                { inputName: 'docEndorsement', column: 'doc_endorsement_url', multiple: false },
+            ],
+            buildPayload: (form, { val, isChecked }) => ({
+                applicant_name: val(form, 'applicantName'),
+                applicant_nric: val(form, 'applicantNric'),
+                applicant_dob: val(form, 'applicantDob'),
+                nationality: val(form, 'nationality'),
+                home_address: val(form, 'homeAddress'),
+                gender: val(form, 'gender'),
+                religion: val(form, 'religion'),
+                school_name: val(form, 'schoolName'),
+                school_class: val(form, 'schoolClass'),
+                student_email: val(form, 'studentEmail'),
+                applicant_volunteer: val(form, 'applicantVolunteer'),
+                father_name: val(form, 'fatherName'),
+                father_nationality: val(form, 'fatherNationality'),
+                father_nric: val(form, 'fatherNric'),
+                father_occupation: val(form, 'fatherOccupation'),
+                father_income: val(form, 'fatherIncome'),
+                father_contact: val(form, 'fatherContact'),
+                father_email: val(form, 'fatherEmail'),
+                father_current_volunteer: val(form, 'fatherCurrentVolunteer'),
+                father_willing_volunteer: val(form, 'fatherWillingVolunteer'),
+                mother_name: val(form, 'motherName'),
+                mother_nationality: val(form, 'motherNationality'),
+                mother_nric: val(form, 'motherNric'),
+                mother_occupation: val(form, 'motherOccupation'),
+                mother_income: val(form, 'motherIncome'),
+                mother_contact: val(form, 'motherContact'),
+                mother_email: val(form, 'motherEmail'),
+                mother_current_volunteer: val(form, 'motherCurrentVolunteer'),
+                mother_willing_volunteer: val(form, 'motherWillingVolunteer'),
+                sibling_applying: val(form, 'siblingApplying'),
+                sibling_details: val(form, 'siblingDetails'),
+                pdpa_consent: isChecked(form, 'pdpaConsent'),
+            }),
+            onReset: toggleSiblingDetails,
         });
     </script>
 

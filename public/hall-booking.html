@@ -598,14 +598,33 @@
         </form>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/supabase-client.js"></script>
     <script>
-        document.getElementById('hallForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-            // NOTE: This is a front-end demo. Connect this form to the temple's
-            // backend / email service to actually receive submissions.
-            document.getElementById('successMsg').classList.add('show');
-            document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth' });
-            this.reset();
+        TempleSupabase.wireForm({
+            formId: 'hallForm',
+            table: 'hall_bookings',
+            buildPayload: (form, { val, checkedValues, isChecked }) => ({
+                contact_name: val(form, 'contactName'),
+                contact_phone: val(form, 'contactPhone'),
+                contact_email: val(form, 'contactEmail'),
+                contact_address: val(form, 'contactAddress'),
+                relationship: val(form, 'relationship'),
+                ceremony_types: checkedValues(form, 'ceremonyType'),
+                other_ceremony: val(form, 'otherCeremony'),
+                event_date: val(form, 'eventDate'),
+                alt_event_date: val(form, 'altEventDate'),
+                start_time: val(form, 'startTime'),
+                end_time: val(form, 'endTime'),
+                guest_count: parseInt(val(form, 'guestCount'), 10),
+                hall_preference: val(form, 'hallPreference'),
+                catering: val(form, 'catering'),
+                decoration: val(form, 'decoration'),
+                equipment: checkedValues(form, 'equipment'),
+                special_requests: val(form, 'specialRequests'),
+                declaration: isChecked(form, 'declaration'),
+            }),
         });
     </script>
 
